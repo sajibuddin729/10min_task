@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<colors>
+    <!-- Brand / palette (Assessment brief) -->
+    <color name="allPrimaryColor">#FF0891B2</color>
+    <color name="c0891B2">#FF0891B2</color>
+    <color name="cE6F6FA">#FFE6F6FA</color>
+    <color name="c0F2530">#FF0F2530</color>
+    <color name="cE5484D">#FFE5484D</color>
+
+    <!-- 10 Minute School brand -->
+    <color name="cEB2026">#FFEB2026</color>
+    <color name="c231F20">#FF231F20</color>
+    <color name="cE11D48">#FFE11D48</color>
+    <color name="cB4123A">#FFB4123A</color>
+
+    <!-- Neutrals (light) -->
+    <color name="cFFFFFF">#FFFFFFFF</color>
+    <color name="c000000">#FF000000</color>
+    <color name="cF7FAFB">#FFF7FAFB</color>
+    <color name="c5B6B75">#FF5B6B75</color>
+    <color name="c94A3AB">#FF94A3AB</color>
+    <color name="cE3E8EB">#FFE3E8EB</color>
+    <color name="cE2E8F0">#FFE2E8F0</color>
+    <color name="cF1F5F9">#FFF1F5F9</color>
+    <color name="cFDECEC">#FFFDECEC</color>
+    <color name="cF59E0B">#FFF59E0B</color>
+
+    <!-- Neutrals (dark) -->
+    <color name="c0B1A21">#FF0B1A21</color>
+    <color name="c12252E">#FF12252E</color>
+    <color name="c1B3340">#FF1B3340</color>
+    <color name="c22D3EE">#FF22D3EE</color>
+    <color name="c0E3A47">#FF0E3A47</color>
+    <color name="cE6EEF1">#FFE6EEF1</color>
+    <color name="c8FA3AD">#FF8FA3AD</color>
+    <color name="c5F7480">#FF5F7480</color>
+    <color name="c1E3A47">#FF1E3A47</color>
+    <color name="c27495A">#FF27495A</color>
+    <color name="c3A1D22">#FF3A1D22</color>
+</colors>

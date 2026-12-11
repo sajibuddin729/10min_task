@@ -1,0 +1,92 @@
+{
+  "app": {
+    "name": "Notice 101",
+    "brand": "10 Minute School",
+    "tagline": "Learn with joy — anytime, anywhere",
+    "loading": "Getting your notices ready…",
+    "powered_by": "for 10 Minute School"
+  },
+  "nav": {
+    "notices": "Notices",
+    "settings": "Settings"
+  },
+  "notices": {
+    "title": "Notices",
+    "mark_all_read": "Mark all read",
+    "new": "New",
+    "unread_count": "{} unread",
+    "open_attachment": "Attachment",
+    "unread_label": "Unread notice",
+    "read_label": "Read notice",
+    "expand_hint": "Tap to read",
+    "collapse_hint": "Tap to collapse"
+  },
+  "filters": {
+    "all": "All",
+    "unread": "Unread",
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "category": {
+    "exams": "Exams",
+    "classes": "Classes",
+    "general": "General"
+  },
+  "time": {
+    "just_now": "Just now",
+    "minutes_ago": "{} min ago",
+    "hours_ago": "{} h ago",
+    "yesterday": "Yesterday",
+    "today_at": "Today, {}"
+  },
+  "states": {
+    "empty_title": "No notices yet",
+    "empty_subtitle": "New notices from your school show up here",
+    "caught_up_title": "You're all caught up",
+    "caught_up_subtitle": "No unread notices right now. Nice work!",
+    "category_empty_title": "Nothing here yet",
+    "category_empty_subtitle": "There are no notices in this category",
+    "error_title": "Couldn't load notices",
+    "error_subtitle": "Check your connection and try again.",
+    "retry": "Retry"
+  },
+  "snackbar": {
+    "mark_read_failed": "Couldn't mark as read",
+    "mark_all_failed": "Couldn't mark all as read",
+    "mark_unread_failed": "Couldn't mark as unread",
+    "refresh_failed": "Couldn't refresh notices",
+    "all_marked": "All notices marked as read",
+    "marked_read": "Marked as read",
+    "marked_unread": "Marked as unread",
+    "retry": "RETRY",
+    "undo": "UNDO"
+  },
+  "settings": {
+    "title": "Settings",
+    "preferences": "Preferences",
+    "language": "Language",
+    "language_subtitle": "Choose the app language",
+    "english": "English",
+    "bangla": "বাংলা",
+    "theme": "Theme",
+    "theme_subtitle": "Light, dark or follow the system",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "debug": "Debug switches",
+    "debug_hint": "Each switch fails only the next call once, then turns itself off.",
+    "fail_load": "Fail next load",
+    "fail_load_subtitle": "Shows the error state with Retry",
+    "fail_save": "Fail next save",
+    "fail_save_subtitle": "Shows the rollback snackbar",
+    "empty_response": "Empty API response",
+    "empty_response_subtitle": "Shows the empty state on next load",
+    "about": "About",
+    "version": "Version {}"
+  },
+  "validator": {
+    "required": "This field is required",
+    "email": "Enter a valid email address"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "app": {
+    "name": "নোটিশ ১০১",
+    "brand": "টেন মিনিট স্কুল",
+    "tagline": "শেখা হোক আনন্দে!",
+    "loading": "তোমার নোটিশগুলো প্রস্তুত হচ্ছে…",
+    "powered_by": "টেন মিনিট স্কুলের জন্য"
+  },
+  "nav": {
+    "notices": "নোটিশ",
+    "settings": "সেটিংস"
+  },
+  "notices": {
+    "title": "নোটিশ",
+    "mark_all_read": "সব পড়া হয়েছে",
+    "new": "নতুন",
+    "unread_count": "{}টি অপঠিত",
+    "open_attachment": "সংযুক্তি",
+    "unread_label": "অপঠিত নোটিশ",
+    "read_label": "পঠিত নোটিশ",
+    "expand_hint": "পড়তে ট্যাপ করো",
+    "collapse_hint": "বন্ধ করতে ট্যাপ করো"
+  },
+  "filters": {
+    "all": "সব",
+    "unread": "অপঠিত",
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "category": {
+    "exams": "পরীক্ষা",
+    "classes": "ক্লাস",
+    "general": "সাধারণ"
+  },
+  "time": {
+    "just_now": "এইমাত্র",
+    "minutes_ago": "{} মিনিট আগে",
+    "hours_ago": "{} ঘণ্টা আগে",
+    "yesterday": "গতকাল",
+    "today_at": "আজ, {}"
+  },
+  "states": {
+    "empty_title": "এখনো কোনো নোটিশ নেই",
+    "empty_subtitle": "তোমার স্কুলের নতুন নোটিশ এখানে দেখা যাবে",
+    "caught_up_title": "সব নোটিশ পড়া শেষ",
+    "caught_up_subtitle": "এই মুহূর্তে কোনো অপঠিত নোটিশ নেই। দারুণ!",
+    "category_empty_title": "এখানে এখনো কিছু নেই",
+    "category_empty_subtitle": "এই বিভাগে কোনো নোটিশ নেই",
+    "error_title": "নোটিশ লোড করা যায়নি",
+    "error_subtitle": "ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।",
+    "retry": "আবার চেষ্টা"
+  },
+  "snackbar": {
+    "mark_read_failed": "পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "mark_all_failed": "সব পড়া হিসেবে চিহ্নিত করা যায়নি",
+    "mark_unread_failed": "অপঠিত হিসেবে চিহ্নিত করা যায়নি",
+    "refresh_failed": "নোটিশ রিফ্রেশ করা যায়নি",
+    "all_marked": "সব নোটিশ পড়া হিসেবে চিহ্নিত হয়েছে",
+    "marked_read": "পড়া হিসেবে চিহ্নিত",
+    "marked_unread": "অপঠিত হিসেবে চিহ্নিত",
+    "retry": "আবার চেষ্টা",
+    "undo": "ফিরিয়ে নাও"
+  },
+  "settings": {
+    "title": "সেটিংস",
+    "preferences": "পছন্দসমূহ",
+    "language": "ভাষা",
+    "language_subtitle": "অ্যাপের ভাষা বেছে নাও",
+    "english": "English",
+    "bangla": "বাংলা",
+    "theme": "থিম",
+    "theme_subtitle": "লাইট, ডার্ক অথবা সিস্টেম অনুযায়ী",
+    "system": "সিস্টেম",
+    "light": "লাইট",
+    "dark": "ডার্ক",
+    "debug": "ডিবাগ সুইচ",
+    "debug_hint": "প্রতিটি সুইচ শুধু পরের একটি কল ব্যর্থ করে, তারপর নিজে বন্ধ হয়ে যায়।",
+    "fail_load": "পরের লোড ব্যর্থ করো",
+    "fail_load_subtitle": "রিট্রাই সহ এরর স্টেট দেখাবে",
+    "fail_save": "পরের সেভ ব্যর্থ করো",
+    "fail_save_subtitle": "রোলব্যাক স্ন্যাকবার দেখাবে",
+    "empty_response": "খালি API রেসপন্স",
+    "empty_response_subtitle": "পরের লোডে খালি স্টেট দেখাবে",
+    "about": "সম্পর্কে",
+    "version": "সংস্করণ {}"
+  },
+  "validator": {
+    "required": "এই ঘরটি পূরণ করা আবশ্যক",
+    "email": "সঠিক ইমেইল ঠিকানা দিন"
+  }
+}
