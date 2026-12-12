@@ -12,23 +12,19 @@ dependencies:
     sdk: flutter
 
   cupertino_icons: ^1.0.8
-  # State management (Riverpod + codegen)
   flutter_riverpod: ^3.0.3
   riverpod_annotation: ^3.0.3
-  # Routing
+ 
   go_router: ^17.1.0
-  # Networking (mock adapter, no real server)
   dio: ^5.9.0
   connectivity_plus: ^6.1.5
-  # Models
+  
   freezed_annotation: ^3.1.0
   json_annotation: ^4.9.0
-  # Localisation (English + Bangla)
   easy_localization: ^3.0.8
   intl: ^0.20.2
-  # Local storage (read flags, theme, language)
   get_storage: ^2.1.1
-  # UI
+  
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.2.1
   shimmer: ^3.0.0
