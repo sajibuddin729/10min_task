@@ -46,8 +46,6 @@ app.*.map.json
 
 
 
-# Ignore notification feature folder & Antigravity ignore file
-/lib/features/notification/
-/lib/helpers/all_routes.dart
+
 /.antigravityignore
 /.tokenade/
