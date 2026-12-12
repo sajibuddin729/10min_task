@@ -15,4 +15,6 @@ class NoticeLocalStorage {
 
   Future<void> saveReadFlags(Map<String, bool> flags) =>
       _box.write(kKeyNoticeReadFlags, flags);
+
+  Future<void> clearReadFlags() => _box.remove(kKeyNoticeReadFlags);
 }

@@ -39,7 +39,7 @@ final class NoticesControllerProvider
   NoticesController create() => NoticesController();
 }
 
-String _$noticesControllerHash() => r'522897cbbf12863ce0444ca615970cccf0ea4d62';
+String _$noticesControllerHash() => r'd65995efa5160714db73926e0b72e82713710033';
 
 /// Holds the notice list and does optimistic read/unread updates with
 /// rollback when the (mock) save fails.
@@ -63,16 +63,19 @@ abstract class _$NoticesController extends $AsyncNotifier<List<Notice>> {
   }
 }
 
-/// Unread badge count – updates instantly with the optimistic changes.
+/// Unread badge count – updates instantly with optimistic changes and clears
+/// cleanly while loading or showing an error view.
 
 @ProviderFor(unreadNoticeCount)
 const unreadNoticeCountProvider = UnreadNoticeCountProvider._();
 
-/// Unread badge count – updates instantly with the optimistic changes.
+/// Unread badge count – updates instantly with optimistic changes and clears
+/// cleanly while loading or showing an error view.
 
 final class UnreadNoticeCountProvider extends $FunctionalProvider<int, int, int>
     with $Provider<int> {
-  /// Unread badge count – updates instantly with the optimistic changes.
+  /// Unread badge count – updates instantly with optimistic changes and clears
+  /// cleanly while loading or showing an error view.
   const UnreadNoticeCountProvider._()
     : super(
         from: null,
@@ -106,4 +109,4 @@ final class UnreadNoticeCountProvider extends $FunctionalProvider<int, int, int>
   }
 }
 
-String _$unreadNoticeCountHash() => r'1e3976292d86af7842730c4d6543a40c04a6148d';
+String _$unreadNoticeCountHash() => r'40816c52a77cc515d8baf727c61680f9ea8272fe';

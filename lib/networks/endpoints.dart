@@ -17,4 +17,5 @@ final class Endpoints {
   static String markRead(String id) => '/notices/$id/read';
   static String markUnread(String id) => '/notices/$id/unread';
   static String readAll() => '/notices/read-all';
+  static String resetNotices() => '/notices/reset';
 }

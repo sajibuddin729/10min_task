@@ -56,6 +56,7 @@ abstract class LocaleKeys {
   static const snackbar_all_marked = 'snackbar.all_marked';
   static const snackbar_marked_read = 'snackbar.marked_read';
   static const snackbar_marked_unread = 'snackbar.marked_unread';
+  static const snackbar_notices_reset = 'snackbar.notices_reset';
   static const snackbar_retry = 'snackbar.retry';
   static const snackbar_undo = 'snackbar.undo';
   static const snackbar = 'snackbar';
@@ -79,6 +80,9 @@ abstract class LocaleKeys {
   static const settings_empty_response = 'settings.empty_response';
   static const settings_empty_response_subtitle =
       'settings.empty_response_subtitle';
+  static const settings_reset_notices = 'settings.reset_notices';
+  static const settings_reset_notices_subtitle =
+      'settings.reset_notices_subtitle';
   static const settings_about = 'settings.about';
   static const settings_version = 'settings.version';
   static const settings = 'settings';

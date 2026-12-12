@@ -59,6 +59,7 @@
     "all_marked": "All notices marked as read",
     "marked_read": "Marked as read",
     "marked_unread": "Marked as unread",
+    "notices_reset": "Notices reset to default unread state",
     "retry": "RETRY",
     "undo": "UNDO"
   },
@@ -82,6 +83,8 @@
     "fail_save_subtitle": "Shows the rollback snackbar",
     "empty_response": "Empty API response",
     "empty_response_subtitle": "Shows the empty state on next load",
+    "reset_notices": "Reset read state",
+    "reset_notices_subtitle": "Restores default unread notices for testing",
     "about": "About",
     "version": "Version {}"
   },

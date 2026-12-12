@@ -28,6 +28,14 @@ class NoticeRepositoryImpl implements NoticeRepository {
   @override
   Future<int> markAllAsRead() => _guard(_remote.readAll);
 
+  @override
+  Future<List<Notice>> resetReadState() => _guard(() async {
+    final response = await _remote.resetNotices();
+    final serverTime = DateTime.tryParse(response.serverTime) ?? DateTime.now();
+    return response.notices.map((dto) => dto.toEntity(serverTime)).toList()
+      ..sort((a, b) => b.publishedAt.compareTo(a.publishedAt));
+  });
+
   /// Maps every low level error to a [NoticeFailure] so the UI never sees raw
   /// Dio/parsing errors.
   Future<T> _guard<T>(Future<T> Function() call) async {

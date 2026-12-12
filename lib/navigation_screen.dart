@@ -9,33 +9,62 @@ import 'common_widgets/brand_10ms_logo.dart';
 import 'constants/app_constants.dart';
 import 'constants/custome_theme.dart';
 import 'constants/text_font_style.dart';
+import 'features/notification/presentation/controllers/notice_filter_controller.dart';
 import 'features/notification/presentation/controllers/notices_controller.dart';
 import 'gen/assets.gen.dart';
 import 'gen/colors.gen.dart';
 import 'gen/locale_keys.g.dart';
+import 'helpers/debug_switches.dart';
 import 'helpers/helper_methods.dart';
 import 'helpers/ui_helpers.dart';
 
 /// 10 Minute School navigation shell with a branded white-logo header and a
 /// 2-tab bottom navigation bar: [Notices] and [Settings].
-class NavigationScreen extends ConsumerWidget {
+class NavigationScreen extends ConsumerStatefulWidget {
   const NavigationScreen({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 
-  void _onTap(int index) {
-    navigationShell.goBranch(
-      index,
-      initialLocation: index == navigationShell.currentIndex,
-    );
+  @override
+  ConsumerState<NavigationScreen> createState() => _NavigationScreenState();
+}
+
+class _NavigationScreenState extends ConsumerState<NavigationScreen> {
+  void _triggerPendingDebugLoadIfNeeded() {
+    if (DebugSwitches.hasPendingLoadOverride) {
+      ref
+          .read(noticeFilterControllerProvider.notifier)
+          .select(NoticeFilter.all);
+      ref.read(noticesControllerProvider.notifier).retry();
+    }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void didUpdateWidget(covariant NavigationScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.navigationShell.currentIndex != 0 &&
+        widget.navigationShell.currentIndex == 0) {
+      Future.microtask(_triggerPendingDebugLoadIfNeeded);
+    }
+  }
+
+  void _onTap(int index) {
+    final wasOnOtherTab = widget.navigationShell.currentIndex != index;
+    widget.navigationShell.goBranch(
+      index,
+      initialLocation: index == widget.navigationShell.currentIndex,
+    );
+    if (index == 0 && wasOnOtherTab) {
+      _triggerPendingDebugLoadIfNeeded();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final palette = context.palette;
     final lang = context.locale.languageCode;
     final unreadCount = ref.watch(unreadNoticeCountProvider);
-    final currentIndex = navigationShell.currentIndex;
+    final currentIndex = widget.navigationShell.currentIndex;
 
     return Scaffold(
       backgroundColor: palette.background,
@@ -111,7 +140,7 @@ class NavigationScreen extends ConsumerWidget {
             ),
 
             // Active tab screen (Notices or Settings)
-            Expanded(child: navigationShell),
+            Expanded(child: widget.navigationShell),
           ],
         ),
       ),

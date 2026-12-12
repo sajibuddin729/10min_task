@@ -49,6 +49,9 @@ class _FakeNoticeRepository implements NoticeRepository {
     if (failSaves) throw const NoticeFailure('save failed');
     return items.where((n) => !n.isRead).length;
   }
+
+  @override
+  Future<List<Notice>> resetReadState() async => List.of(items);
 }
 
 void main() {

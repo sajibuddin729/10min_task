@@ -27,17 +27,8 @@ class NotificationScreen extends ConsumerStatefulWidget {
 class _NotificationScreenState extends ConsumerState<NotificationScreen> {
   String? _expandedNoticeId;
 
-  Future<void> _handleRefresh() async {
-    final ok = await ref.read(noticesControllerProvider.notifier).refresh();
-    if (!ok && mounted) {
-      CustomToast.show(
-        context,
-        message: LocaleKeys.snackbar_refresh_failed.tr(),
-        actionLabel: LocaleKeys.snackbar_retry.tr(),
-        onAction: _handleRefresh,
-      );
-    }
-  }
+  Future<void> _handleRefresh() =>
+      ref.read(noticesControllerProvider.notifier).refresh();
 
   Future<void> _markSingleRead(String id) async {
     final ok = await ref
@@ -144,7 +135,10 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
     final noticesAsync = ref.watch(noticesControllerProvider);
     final selectedFilter = ref.watch(noticeFilterControllerProvider);
     final unreadCount = ref.watch(unreadNoticeCountProvider);
-    final hasLoadedData = noticesAsync.hasValue;
+    final showListControls =
+        !noticesAsync.isLoading &&
+        !noticesAsync.hasError &&
+        (noticesAsync.value?.isNotEmpty ?? false);
 
     return ColoredBox(
       color: palette.background,
@@ -169,7 +163,7 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
                     ),
                   ),
                 ),
-                if (hasLoadedData)
+                if (showListControls)
                   TextButton(
                     onPressed: unreadCount > 0 ? _handleMarkAllRead : null,
                     style: TextButton.styleFrom(
@@ -198,11 +192,11 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
             ),
           ),
 
-          // Filter chips row (shown once data has loaded)
+          // Filter chips row (shown when notices are loaded & non-empty)
           AnimatedSize(
             duration: const Duration(milliseconds: 240),
             curve: Curves.easeOutCubic,
-            child: hasLoadedData
+            child: showListControls
                 ? Padding(
                     padding: EdgeInsets.fromLTRB(
                       AppSpacing.lg.w,
@@ -240,7 +234,9 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
               switchInCurve: Curves.easeOutCubic,
               switchOutCurve: Curves.easeInCubic,
               child: noticesAsync.when(
-                skipLoadingOnRefresh: true,
+                skipLoadingOnRefresh: false,
+                skipLoadingOnReload: false,
+                skipError: false,
                 loading: () =>
                     const NoticeSkeletonList(key: ValueKey('skeleton')),
                 error: (_, _) => NoticeErrorView(

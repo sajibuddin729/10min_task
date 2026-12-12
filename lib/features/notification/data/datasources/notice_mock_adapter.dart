@@ -15,6 +15,7 @@ import 'notice_local_storage.dart';
 /// POST /notices/{id}/read       -> 200 { id, is_read: true }
 /// POST /notices/{id}/unread     -> 200 { id, is_read: false } (swipe undo)
 /// POST /notices/read-all        -> 200 `{ updated: <count> }`
+/// POST /notices/reset           -> 200 `{ reset: true }` (debug helper)
 ///
 /// Read flags live in memory (next GET returns the new state) and are also
 /// saved to local storage so they survive an app restart.
@@ -35,31 +36,57 @@ class NoticeMockAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     final isGet = options.method.toUpperCase() == 'GET';
+    final path = options.uri.path;
+
+    // Reset helper executes immediately without consuming debug failure switches.
+    if (!isGet && path == '/notices/reset') {
+      await _storage.clearReadFlags();
+      _notices = null;
+      final fresh = await _load();
+      return _json({
+        'server_time': DateTime.now().toIso8601String(),
+        'notices': fresh,
+      });
+    }
+
+    // Consume fail-once switches up front so overlapping calls cannot race.
+    final shouldFailLoad =
+        isGet &&
+        path == '/notices' &&
+        DebugSwitches.consume(DebugSwitches.failNextLoad);
+    final shouldReturnEmpty =
+        isGet &&
+        path == '/notices' &&
+        !shouldFailLoad &&
+        DebugSwitches.consume(DebugSwitches.emptyNextLoad);
+    final shouldFailSave =
+        !isGet && DebugSwitches.consume(DebugSwitches.failNextSave);
+
     await Future<void>.delayed(isGet ? kMockLoadDelay : kMockSaveDelay);
     await _ensureOnline(options);
 
+    if (shouldFailLoad) {
+      return _error(500, 'Mock load failure');
+    }
+    if (shouldFailSave) {
+      return _error(500, 'Mock save failure');
+    }
+
     final notices = await _load();
-    final path = options.uri.path;
 
     if (isGet && path == '/notices') {
-      if (DebugSwitches.consume(DebugSwitches.failNextLoad)) {
-        return _error(500, 'Mock load failure');
-      }
       final unreadOnly = options.uri.queryParameters['filter'] == 'unread';
-      // To see the empty state you can also comment out the `notices` list
-      // below and return `<Map<String, dynamic>>[]` instead.
-      var list = unreadOnly
-          ? notices.where((n) => n['is_read'] != true).toList()
-          : notices;
-      if (DebugSwitches.consume(DebugSwitches.emptyNextLoad)) list = [];
+      // To see the empty state manually in code, you can also replace `notices`
+      // below with `<Map<String, dynamic>>[]`.
+      final list = shouldReturnEmpty
+          ? <Map<String, dynamic>>[]
+          : (unreadOnly
+                ? notices.where((n) => n['is_read'] != true).toList()
+                : notices);
       return _json({
         'server_time': DateTime.now().toIso8601String(),
         'notices': list,
       });
-    }
-
-    if (!isGet && DebugSwitches.consume(DebugSwitches.failNextSave)) {
-      return _error(500, 'Mock save failure');
     }
 
     if (!isGet && path == '/notices/read-all') {

@@ -20,23 +20,25 @@ class NoticesController extends _$NoticesController {
   Future<List<Notice>> build() =>
       ref.watch(noticeRepositoryProvider).fetchNotices();
 
-  /// Retry from the error state: shows skeletons again, then loads.
+  /// Reloads notices from scratch (shows shimmer skeletons, then transitions to
+  /// Data, Empty, or Error state; cancels any stale in-flight load).
   Future<void> retry() async {
-    state = const AsyncLoading();
-    state = await AsyncValue.guard(_repo.fetchNotices);
+    ref.invalidateSelf();
+    try {
+      await future;
+    } catch (_) {
+      // Error is captured in `state` as AsyncError for NoticeErrorView.
+    }
   }
 
-  /// Pull to refresh: keeps the current list visible while loading.
-  /// Returns false when the refresh failed but old data is still shown.
-  Future<bool> refresh() async {
-    try {
-      final notices = await _repo.fetchNotices();
-      state = AsyncData(notices);
-      return true;
-    } on NoticeFailure catch (e, st) {
-      if (!state.hasValue) state = AsyncError(e, st);
-      return false;
-    }
+  /// Pull to refresh: runs a fresh fetch so offline / debug-fail transitions to
+  /// the Error state with Retry, and empty responses show the Empty state.
+  Future<void> refresh() => retry();
+
+  /// Restores starter unread/read flags immediately for testing rollback/badges.
+  Future<void> resetReadState() async {
+    final fresh = await _repo.resetReadState();
+    state = AsyncData(fresh);
   }
 
   /// Optimistic mark-as-read. Returns false if the save failed (rolled back).
@@ -96,12 +98,11 @@ class NoticesController extends _$NoticesController {
   }
 }
 
-/// Unread badge count – updates instantly with the optimistic changes.
+/// Unread badge count – updates instantly with optimistic changes and clears
+/// cleanly while loading or showing an error view.
 @riverpod
-int unreadNoticeCount(Ref ref) =>
-    ref
-        .watch(noticesControllerProvider)
-        .value
-        ?.where((n) => !n.isRead)
-        .length ??
-    0;
+int unreadNoticeCount(Ref ref) {
+  final asyncNotices = ref.watch(noticesControllerProvider);
+  if (asyncNotices.isLoading || asyncNotices.hasError) return 0;
+  return asyncNotices.value?.where((n) => !n.isRead).length ?? 0;
+}

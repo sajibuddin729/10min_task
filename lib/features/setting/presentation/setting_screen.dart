@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../common_widgets/brand_10ms_logo.dart';
+import '../../../common_widgets/custom_toast.dart';
 import '../../../constants/app_constants.dart';
 import '../../../constants/custome_theme.dart';
 import '../../../constants/text_font_style.dart';
@@ -14,6 +15,7 @@ import '../../../gen/locale_keys.g.dart';
 import '../../../helpers/debug_switches.dart';
 import '../../../helpers/helper_methods.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../notification/presentation/controllers/notices_controller.dart';
 import 'controllers/theme_controller.dart';
 
 class SettingScreen extends ConsumerWidget {
@@ -255,6 +257,7 @@ class SettingScreen extends ConsumerWidget {
                 notifier: DebugSwitches.failNextLoad,
                 title: LocaleKeys.settings_fail_load.tr(),
                 subtitle: LocaleKeys.settings_fail_load_subtitle.tr(),
+                onChanged: DebugSwitches.setFailNextLoad,
               ),
               Divider(height: 1, color: palette.border),
               _DebugSwitchTile(
@@ -267,6 +270,43 @@ class SettingScreen extends ConsumerWidget {
                 notifier: DebugSwitches.emptyNextLoad,
                 title: LocaleKeys.settings_empty_response.tr(),
                 subtitle: LocaleKeys.settings_empty_response_subtitle.tr(),
+                onChanged: DebugSwitches.setEmptyNextLoad,
+              ),
+              Divider(height: 1, color: palette.border),
+              ListTile(
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg.w,
+                  vertical: AppSpacing.xxs.h,
+                ),
+                leading: _IconTileBadge(iconPath: Assets.icons.icCheckAll.path),
+                title: Text(
+                  LocaleKeys.settings_reset_notices.tr(),
+                  style: TextFontStyle.textStyle15c0F2530Poppins700.copyWith(
+                    color: palette.textPrimary,
+                  ),
+                ),
+                subtitle: Text(
+                  LocaleKeys.settings_reset_notices_subtitle.tr(),
+                  style: TextFontStyle.textStyle12c5B6B75Poppins400.copyWith(
+                    color: palette.textSecondary,
+                  ),
+                ),
+                trailing: Icon(
+                  Icons.refresh_rounded,
+                  color: palette.primary,
+                  size: 22.r,
+                ),
+                onTap: () async {
+                  await ref
+                      .read(noticesControllerProvider.notifier)
+                      .resetReadState();
+                  if (context.mounted) {
+                    CustomToast.show(
+                      context,
+                      message: LocaleKeys.snackbar_notices_reset.tr(),
+                    );
+                  }
+                },
               ),
             ],
           ),
@@ -422,11 +462,13 @@ class _DebugSwitchTile extends StatelessWidget {
     required this.notifier,
     required this.title,
     required this.subtitle,
+    this.onChanged,
   });
 
   final ValueNotifier<bool> notifier;
   final String title;
   final String subtitle;
+  final ValueChanged<bool>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -453,7 +495,8 @@ class _DebugSwitchTile extends StatelessWidget {
             color: palette.textSecondary,
           ),
         ),
-        onChanged: (value) => notifier.value = value,
+        onChanged: (value) =>
+            onChanged != null ? onChanged!(value) : (notifier.value = value),
       ),
     );
   }

@@ -25,4 +25,11 @@ class NoticeRemoteDataSource {
     final response = await _dio.post<Map<String, dynamic>>(Endpoints.readAll());
     return (response.data?['updated'] as num?)?.toInt() ?? 0;
   }
+
+  Future<NoticesResponseDto> resetNotices() async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      Endpoints.resetNotices(),
+    );
+    return NoticesResponseDto.fromJson(response.data!);
+  }
 }

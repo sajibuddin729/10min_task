@@ -19,6 +19,9 @@ abstract interface class NoticeRepository {
 
   /// Returns how many notices were updated. Throws `NoticeFailure` on failure.
   Future<int> markAllAsRead();
+
+  /// Restores default read/unread flags from the starter JSON (debug helper).
+  Future<List<Notice>> resetReadState();
 }
 
 @Riverpod(keepAlive: true)
